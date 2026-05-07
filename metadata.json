@@ -1,0 +1,6 @@
+{
+  "name": "Photo Paradox",
+  "description": "A digital archivist that curates 'Life Narratives' from forgotten photos, offering AI-powered restoration and semantic memory stitching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Photo Restoration", "Semantic Narrative Generation", "Visual Anchor Tracking"]
+}

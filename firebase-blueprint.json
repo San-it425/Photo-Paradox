@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Photo": {
+      "title": "Photo",
+      "description": "Metadata for a photo in the digital archive",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string", "description": "The URL of the photo (restored version if available)" },
+        "originalUrl": { "type": "string", "description": "The original scan URL" },
+        "userId": { "type": "string", "description": "Owner of the photo" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "takenAt": { "type": "string", "format": "date-time", "description": "Estimated or extracted date from EXIF/AI" },
+        "location": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "people": { "type": "array", "items": { "type": "string" } },
+        "restorationStatus": { "type": "string", "enum": ["none", "pending", "completed", "failed"] },
+        "narrativeIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["url", "userId", "timestamp"]
+    },
+    "Narrative": {
+      "title": "Narrative",
+      "description": "A curated life narrative linking multiple photos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string", "description": "AI-generated memory text" },
+        "photoIds": { "type": "array", "items": { "type": "string" } },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "anchors": { "type": "array", "items": { "type": "string" }, "description": "Visual anchors identified (e.g., 'silver trophy')" }
+      },
+      "required": ["userId", "content", "photoIds", "timestamp"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Information about the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "users/{userId}/photos/{photoId}": {
+      "schema": "Photo",
+      "description": "Photos belonging to a user"
+    },
+    "users/{userId}/narratives/{narrativeId}": {
+      "schema": "Narrative",
+      "description": "Narratives belonging to a user"
+    }
+  }
+}
